@@ -2,3 +2,6 @@ Menambahkan kegiatan: BeautyBlender
 Data kegiatan berhasil disimpan.
 Data kegiatan berhasil dimuat.
 Data kegiatan berhasil disimpan.
+Data kegiatan berhasil dimuat.
+Pengguna masuk ke aplikasi.
+Data kegiatan berhasil disimpan.
