@@ -1,0 +1,109 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.sistemaplikasikegiatankampus.FormKegiatanController">
+
+    <top>
+        <VBox spacing="8" style="-fx-padding: 20;">
+            <Label text="FORM KEGIATAN KAMPUS"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <Label text="Masukkan informasi kegiatan kampus."/>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox spacing="12" style="-fx-padding: 20;">
+
+                <GridPane hgap="12" vgap="12">
+
+                    <Label text="Jenis Kegiatan:"
+                           GridPane.columnIndex="0"
+                           GridPane.rowIndex="0"/>
+
+                    <ComboBox fx:id="cmbJenis"
+                              onAction="#handleJenisBerubah"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="0"/>
+
+                    <Label text="Nama Kegiatan:"
+                           GridPane.columnIndex="0"
+                           GridPane.rowIndex="1"/>
+
+                    <TextField fx:id="txtNama"
+                               promptText="Masukkan nama kegiatan"
+                               onKeyPressed="#handleKeyboard"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="1"/>
+
+                    <Label text="Tanggal:"
+                           GridPane.columnIndex="0"
+                           GridPane.rowIndex="2"/>
+
+                    <DatePicker fx:id="dpTanggal"
+                                GridPane.columnIndex="1"
+                                GridPane.rowIndex="2"/>
+
+                    <Label text="Lokasi:"
+                           GridPane.columnIndex="0"
+                           GridPane.rowIndex="3"/>
+
+                    <TextField fx:id="txtLokasi"
+                               promptText="Masukkan lokasi"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="3"/>
+
+                    <Label text="Jumlah Peserta:"
+                           GridPane.columnIndex="0"
+                           GridPane.rowIndex="4"/>
+
+                    <Spinner fx:id="spnPeserta"
+                             GridPane.columnIndex="1"
+                             GridPane.rowIndex="4"/>
+
+                    <Label text="Detail Kegiatan:"
+                           GridPane.columnIndex="0"
+                           GridPane.rowIndex="5"/>
+
+                    <TextArea fx:id="txtDetail"
+                              promptText="Pemateri / Materi / Kategori"
+                              prefRowCount="3"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="5"/>
+
+                    <CheckBox fx:id="chkPublikasi"
+                              text="Kegiatan dipublikasikan"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="6"/>
+
+                </GridPane>
+
+                <HBox spacing="10">
+                    <Button text="Simpan Kegiatan"
+                            onAction="#handleSimpan"/>
+
+                    <Button text="Kosongkan Form"
+                            onAction="#handleHapusForm"/>
+
+                    <Button text="Tambah Catatan"
+                            onAction="#handleCatatan"/>
+                </HBox>
+
+                <Label text="Daftar Kegiatan:"
+                       style="-fx-font-weight: bold;"/>
+
+                <ListView fx:id="listKegiatan"
+                          onMouseClicked="#handleKlikDaftar"
+                          prefHeight="180"/>
+
+                <Label fx:id="lblStatus"
+                       text="Aplikasi siap digunakan."/>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
+
