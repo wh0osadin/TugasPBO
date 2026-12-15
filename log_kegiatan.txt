@@ -12,3 +12,5 @@ Data kegiatan berhasil disimpan.
 Menambahkan kegiatan: Workshop Java
 Data kegiatan berhasil disimpan.
 Menambahkan kegiatan: Lomba Desain Poster
+Data kegiatan berhasil disimpan.
+Pengguna keluar dari aplikasi.

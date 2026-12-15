@@ -1,0 +1,49 @@
+
+.root {
+    -fx-background-color: #FFF0F5;
+    -fx-font-family: "Arial";
+}
+
+.label {
+    -fx-text-fill: #9B526C;
+    -fx-font-size: 13px;
+}
+
+.button {
+    -fx-background-color: #E9A3B8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-padding: 8 18 8 18;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #D77F9B;
+}
+
+.text-field,
+.text-area,
+.combo-box,
+.date-picker,
+.spinner,
+.list-view {
+    -fx-background-color: white;
+    -fx-border-color: #F0B6C8;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.list-view .list-cell {
+    -fx-background-color: white;
+    -fx-text-fill: #9B526C;
+}
+
+.list-view .list-cell:selected {
+    -fx-background-color: #F5C5D3;
+    -fx-text-fill: #783B52;
+}
+
+.check-box {
+    -fx-text-fill: #9B526C;
+}
