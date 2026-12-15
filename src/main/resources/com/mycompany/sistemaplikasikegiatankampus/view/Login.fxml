@@ -1,0 +1,60 @@
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.sistemaplikasikegiatankampus.controller.LoginController"
+      alignment="CENTER"
+      spacing="18"
+      prefWidth="800"
+      prefHeight="650"
+      style="-fx-background-color: #FFF0F5; -fx-padding: 40;">
+
+    <VBox alignment="CENTER"
+          spacing="15"
+          maxWidth="350"
+          style="-fx-background-color: white;
+                 -fx-background-radius: 20;
+                 -fx-padding: 35;">
+
+        <Label text="WELCOME"
+               style="-fx-font-size: 28px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #C66A89;"/>
+
+        <Label text="Sistem Aplikasi Kegiatan Kampus"
+               style="-fx-font-size: 14px;
+                      -fx-text-fill: #9B526C;"/>
+
+        <Label text="Silakan Login"
+               style="-fx-font-size: 18px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #9B526C;"/>
+
+        <TextField fx:id="txtUsername"
+                   promptText="Masukkan Username"
+                   prefHeight="40"
+                   maxWidth="280"/>
+
+        <PasswordField fx:id="txtPassword"
+                       promptText="Masukkan Password"
+                       prefHeight="40"
+                       maxWidth="280"
+                       onAction="#handleLogin"/>
+
+        <Button text="LOGIN"
+                onAction="#handleLogin"
+                prefWidth="280"
+                prefHeight="40"/>
+
+        <Label text="Sistem Informasi Kegiatan Kampus"
+               style="-fx-font-size: 11px;
+                      -fx-text-fill: #B77A90;"/>
+
+    </VBox>
+
+</VBox>

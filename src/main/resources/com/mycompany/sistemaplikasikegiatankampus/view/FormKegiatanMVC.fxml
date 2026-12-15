@@ -82,17 +82,11 @@
                 </GridPane>
 
                 <HBox spacing="10">
-
-                    <Button text="Simpan"
-                            onAction="#handleSimpan"/>
-
-                    <Button text="Kosongkan"
-                            onAction="#handleHapusForm"/>
-
-                    <Button text="Catatan"
-                            onAction="#handleCatatan"/>
-
-                </HBox>
+    <Button text="Simpan" onAction="#handleSimpan"/>
+    <Button text="Kosongkan" onAction="#handleHapusForm"/>
+    <Button text="Catatan" onAction="#handleCatatan"/>
+    <Button text="Logout" onAction="#handleLogout"/>
+</HBox>
 
                 <Label text="Daftar Kegiatan:"
                        style="-fx-font-weight: bold;"/>

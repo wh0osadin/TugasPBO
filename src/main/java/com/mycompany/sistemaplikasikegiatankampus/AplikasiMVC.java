@@ -7,6 +7,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.net.URL;
+
 public class AplikasiMVC extends Application {
 
     @Override
@@ -14,27 +16,43 @@ public class AplikasiMVC extends Application {
 
         try {
 
-            FXMLLoader loader = new FXMLLoader(
-                getClass().getResource(
-                    "/com/mycompany/sistemaplikasikegiatankampus/view/FormKegiatanMVC.fxml"
-                )
+            // Memanggil halaman Login.fxml
+            URL lokasiFXML = getClass().getResource(
+                "/com/mycompany/sistemaplikasikegiatankampus/view/Login.fxml"
             );
 
+            if (lokasiFXML == null) {
+                throw new Exception(
+                    "File Login.fxml tidak ditemukan!"
+                );
+            }
+
+            // Memuat halaman login
+            FXMLLoader loader = new FXMLLoader(lokasiFXML);
             Parent root = loader.load();
 
+            // Membuat scene
             Scene scene = new Scene(root, 800, 650);
 
-java.net.URL css = getClass().getResource(
-    "/com/mycompany/sistemaplikasikegiatankampus/view/style.css"
-);
+            // Memanggil CSS
+            URL lokasiCSS = getClass().getResource(
+                "/com/mycompany/sistemaplikasikegiatankampus/view/style.css"
+            );
 
-if (css != null) {
-    scene.getStylesheets().add(css.toExternalForm());
-}
+            if (lokasiCSS != null) {
+                scene.getStylesheets().add(
+                    lokasiCSS.toExternalForm()
+                );
+            }
 
-stage.setTitle("Sistem Aplikasi Kegiatan Kampus - Modul 15");
-stage.setScene(scene);
-stage.show();
+            // Mengatur jendela aplikasi
+            stage.setTitle(
+                "Login - Sistem Aplikasi Kegiatan Kampus"
+            );
+
+            stage.setScene(scene);
+            stage.setResizable(false);
+            stage.show();
 
         } catch (Exception e) {
 

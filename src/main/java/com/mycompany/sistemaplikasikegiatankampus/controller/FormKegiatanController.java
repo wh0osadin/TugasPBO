@@ -1,22 +1,22 @@
 
 package com.mycompany.sistemaplikasikegiatankampus.controller;
 
-// Import class dari package model
+import com.mycompany.sistemaplikasikegiatankampus.DialogHelper;
 import com.mycompany.sistemaplikasikegiatankampus.model.*;
 
-// Import DialogHelper dari package utama
-import com.mycompany.sistemaplikasikegiatankampus.DialogHelper;
-
-// Import JavaFX
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.event.ActionEvent;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
 
-// Import Java
 import java.time.LocalDate;
 import java.io.IOException;
+import java.net.URL;
 
 public class FormKegiatanController {
 
@@ -30,11 +30,9 @@ public class FormKegiatanController {
     @FXML private ListView<String> listKegiatan;
     @FXML private Label lblStatus;
 
-    // Menghubungkan Controller dengan Model
     private final PengelolaKegiatan pengelola =
             new PengelolaKegiatan();
 
-    // Inisialisasi form
     @FXML
     public void initialize() {
 
@@ -52,11 +50,8 @@ public class FormKegiatanController {
             )
         );
 
-        // Memuat data kegiatan
         try {
-
             pengelola.muatData();
-
             tampilkanDaftar();
 
             lblStatus.setText(
@@ -64,14 +59,12 @@ public class FormKegiatanController {
             );
 
         } catch (IOException | ClassNotFoundException e) {
-
             lblStatus.setText(
                 "Belum ada data kegiatan."
             );
         }
     }
 
-    // Menyimpan kegiatan
     @FXML
     private void handleSimpan(ActionEvent event) {
 
@@ -82,10 +75,8 @@ public class FormKegiatanController {
             String detail = txtDetail.getText().trim();
 
             LocalDate tanggal = dpTanggal.getValue();
-
             int peserta = spnPeserta.getValue();
 
-            // Validasi kolom kosong
             if (nama.isEmpty()
                     || lokasi.isEmpty()
                     || detail.isEmpty()) {
@@ -95,11 +86,9 @@ public class FormKegiatanController {
                     "Input Tidak Lengkap",
                     "Semua kolom harus diisi."
                 );
-
                 return;
             }
 
-            // Validasi tanggal
             if (tanggal == null) {
 
                 DialogHelper.tampilkanAlert(
@@ -107,11 +96,9 @@ public class FormKegiatanController {
                     "Tanggal Kosong",
                     "Silakan pilih tanggal kegiatan."
                 );
-
                 return;
             }
 
-            // Validasi jumlah peserta
             if (peserta <= 0) {
 
                 DialogHelper.tampilkanAlert(
@@ -119,11 +106,9 @@ public class FormKegiatanController {
                     "Jumlah Peserta Salah",
                     "Jumlah peserta harus lebih dari nol."
                 );
-
                 return;
             }
 
-            // Validasi jenis kegiatan
             if (cmbJenis.getValue() == null) {
 
                 DialogHelper.tampilkanAlert(
@@ -131,11 +116,9 @@ public class FormKegiatanController {
                     "Jenis Kosong",
                     "Silakan pilih jenis kegiatan."
                 );
-
                 return;
             }
 
-            // Validasi nama duplikat
             for (KegiatanKampus k :
                     pengelola.getDaftarKegiatan()) {
 
@@ -147,60 +130,39 @@ public class FormKegiatanController {
                         "Data Duplikat",
                         "Nama kegiatan sudah tersedia."
                     );
-
                     return;
                 }
             }
 
-            // Membuat objek kegiatan
             KegiatanKampus kegiatan;
 
             switch (cmbJenis.getValue()) {
 
                 case "Workshop":
-
                     kegiatan = new Workshop(
-                        nama,
-                        tanggal.toString(),
-                        lokasi,
-                        peserta,
-                        detail
+                        nama, tanggal.toString(),
+                        lokasi, peserta, detail
                     );
-
                     break;
 
                 case "Lomba":
-
                     kegiatan = new Lomba(
-                        nama,
-                        tanggal.toString(),
-                        lokasi,
-                        peserta,
-                        detail
+                        nama, tanggal.toString(),
+                        lokasi, peserta, detail
                     );
-
                     break;
 
                 default:
-
                     kegiatan = new Seminar(
-                        nama,
-                        tanggal.toString(),
-                        lokasi,
-                        peserta,
-                        detail
+                        nama, tanggal.toString(),
+                        lokasi, peserta, detail
                     );
-
                     break;
             }
 
-            // Menambahkan data ke Model
             pengelola.tambahKegiatan(kegiatan);
-
-            // Menyimpan data
             pengelola.simpanData();
 
-            // Memperbarui tampilan
             tampilkanDaftar();
 
             DialogHelper.tampilkanAlert(
@@ -235,12 +197,10 @@ public class FormKegiatanController {
         }
     }
 
-    // Event perubahan jenis kegiatan
     @FXML
     private void handleJenisBerubah(ActionEvent event) {
 
         if (cmbJenis.getValue() != null) {
-
             lblStatus.setText(
                 "Jenis kegiatan dipilih: "
                 + cmbJenis.getValue()
@@ -248,19 +208,16 @@ public class FormKegiatanController {
         }
     }
 
-    // Event keyboard
     @FXML
     private void handleKeyboard(KeyEvent event) {
 
         if (event.getCode().toString().equals("ENTER")) {
-
             lblStatus.setText(
                 "Tombol Enter ditekan pada form."
             );
         }
     }
 
-    // Event klik daftar kegiatan
     @FXML
     private void handleKlikDaftar(MouseEvent event) {
 
@@ -271,7 +228,6 @@ public class FormKegiatanController {
                     .getSelectedItem();
 
             if (dipilih != null) {
-
                 DialogHelper.tampilkanAlert(
                     Alert.AlertType.INFORMATION,
                     "Detail Kegiatan",
@@ -281,12 +237,10 @@ public class FormKegiatanController {
         }
     }
 
-    // Dialog catatan
     @FXML
     private void handleCatatan(ActionEvent event) {
 
         DialogHelper.inputCatatan().ifPresent(catatan -> {
-
             DialogHelper.tampilkanAlert(
                 Alert.AlertType.INFORMATION,
                 "Catatan",
@@ -295,7 +249,6 @@ public class FormKegiatanController {
         });
     }
 
-    // Konfirmasi mengosongkan form
     @FXML
     private void handleHapusForm(ActionEvent event) {
 
@@ -304,16 +257,65 @@ public class FormKegiatanController {
         );
 
         if (setuju) {
-
             kosongkanForm();
-
             lblStatus.setText(
                 "Form berhasil dikosongkan."
             );
         }
     }
 
-    // Menampilkan daftar kegiatan
+    // FUNGSI LOGOUT
+    @FXML
+    private void handleLogout(ActionEvent event) {
+
+        boolean keluar = DialogHelper.konfirmasi(
+            "Apakah kamu yakin ingin logout?"
+        );
+
+        if (keluar) {
+
+            try {
+
+                FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                        "/com/mycompany/sistemaplikasikegiatankampus/view/Login.fxml"
+                    )
+                );
+
+                Parent root = loader.load();
+                Scene scene = new Scene(root, 800, 650);
+
+                URL css = getClass().getResource(
+                    "/com/mycompany/sistemaplikasikegiatankampus/view/style.css"
+                );
+
+                if (css != null) {
+                    scene.getStylesheets().add(
+                        css.toExternalForm()
+                    );
+                }
+
+                Stage stage = (Stage)
+                    lblStatus.getScene().getWindow();
+
+                stage.setTitle(
+                    "Login - Sistem Aplikasi Kegiatan Kampus"
+                );
+
+                stage.setScene(scene);
+                stage.show();
+
+            } catch (Exception e) {
+
+                DialogHelper.tampilkanAlert(
+                    Alert.AlertType.ERROR,
+                    "Logout Gagal",
+                    e.getMessage()
+                );
+            }
+        }
+    }
+
     private void tampilkanDaftar() {
 
         listKegiatan.getItems().clear();
@@ -331,7 +333,6 @@ public class FormKegiatanController {
         }
     }
 
-    // Mengosongkan form
     private void kosongkanForm() {
 
         txtNama.clear();
@@ -339,11 +340,8 @@ public class FormKegiatanController {
         txtDetail.clear();
 
         dpTanggal.setValue(null);
-
         spnPeserta.getValueFactory().setValue(1);
-
         chkPublikasi.setSelected(false);
-
         cmbJenis.setValue("Seminar");
     }
 }
